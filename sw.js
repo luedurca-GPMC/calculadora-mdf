@@ -1,8 +1,8 @@
 // Service worker de la Calculadora MDF.
 // Guarda la app en el celular para que funcione sin internet.
 // Cada vez que cambies algún archivo, sube el número de VERSION: así los celulares descargan la versión nueva.
-const VERSION = "mdf-calculadora-v1";
-const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const VERSION = "mdf-calculadora-v2";
+const ARCHIVOS = ["./", "index.html", "datos.json", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
