@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar Calculadora MDF</title>
+<meta name="theme-color" content="#2E3091">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calculadora MDF">
+<style>
+  :root{--azul:#2E3091;--verde:#5D9641;--rojo:#DB1D24;--gris:#5b6070;--claro:#F4F5FA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--claro);color:#111;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;background:var(--azul);color:#fff;text-align:center;padding:28px 20px 118px}
+  header h1{font-size:24px;line-height:1.2;margin-top:10px}
+  header p{opacity:.85;font-size:14px;margin-top:6px}
+  .card{background:#fff;width:calc(100% - 32px);max-width:440px;margin-top:-50px;border-radius:18px;padding:26px 22px;box-shadow:0 8px 24px rgba(20,25,80,.14);text-align:center}
+  .ico{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 12px rgba(0,0,0,.15);margin-top:-74px;background:#fff}
+  h2{font-size:20px;color:var(--azul);margin:14px 0 8px}
+  p.t{font-size:15px;line-height:1.5;color:var(--gris)}
+  button,.btn{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-family:inherit;font-size:19px;font-weight:700;cursor:pointer;margin-top:20px;text-decoration:none;text-align:center}
+  .prim{background:var(--verde);color:#fff;box-shadow:0 4px 0 #3f7a28}
+  .prim:active{transform:translateY(2px);box-shadow:0 2px 0 #3f7a28}
+  .sec{background:var(--claro);color:var(--azul);font-size:16px;padding:14px}
+  ol{text-align:left;margin:16px 0 0 22px;font-size:16px;line-height:1.55}
+  ol li{margin-bottom:10px}
+  ol b{color:var(--azul)}
+  .ok{color:var(--verde);font-size:48px;line-height:1}
+  .oculto{display:none}
+  footer{font-size:12px;color:var(--gris);text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<header>
+  <p>Mundo de Fumigaciones S.A.S.</p>
+  <h1>Calculadora de preparación de plaguicidas</h1>
+</header>
+
+<div class="card">
+  <img class="ico" src="icon-192.png" alt="Ícono de la Calculadora MDF">
+
+  <!-- Android / Chrome: instalación con un toque -->
+  <div id="v-instalar" class="oculto">
+    <h2>Instale la app en su celular</h2>
+    <p class="t">Toque el botón y acepte. Le queda el ícono en la pantalla de inicio y funciona <b>sin señal</b> en campo.</p>
+    <button id="b-instalar" class="prim">Instalar app en este celular</button>
+  </div>
+
+  <!-- Instalada -->
+  <div id="v-lista" class="oculto">
+    <div class="ok">✓</div>
+    <h2>¡Listo! La app quedó instalada</h2>
+    <p class="t">Búsquela en la pantalla de inicio como <b>Calculadora MDF</b>. La primera vez ábrala con internet.</p>
+    <a class="btn prim" href="./">Abrir la calculadora</a>
+  </div>
+
+  <!-- iPhone / iPad -->
+  <div id="v-ios" class="oculto">
+    <h2>Instale la app en su iPhone</h2>
+    <p class="t">Ábrala en <b>Safari</b> y siga estos pasos:</p>
+    <ol>
+      <li>Toque el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba ⬆️), abajo en la pantalla.</li>
+      <li>Baje y toque <b>"Agregar a inicio"</b>.</li>
+      <li>Toque <b>"Agregar"</b>. Le queda el ícono <b>Calculadora MDF</b>.</li>
+    </ol>
+  </div>
+
+  <!-- Otro navegador o sin botón automático -->
+  <div id="v-manual" class="oculto">
+    <h2>Instale la app en su celular</h2>
+    <p class="t">Si no le apareció el botón de instalar:</p>
+    <ol>
+      <li>Si se abrió dentro de otra app (lector de QR, WhatsApp), toque <b>⋮</b> y elija <b>"Abrir en Chrome"</b>.</li>
+      <li>En Chrome toque el menú <b>⋮</b> (arriba a la derecha).</li>
+      <li>Elija <b>"Instalar app"</b> o <b>"Agregar a la pantalla de inicio"</b> y confirme.</li>
+    </ol>
+  </div>
+
+  <!-- Ya abierta como app -->
+  <div id="v-yaapp" class="oculto">
+    <div class="ok">✓</div>
+    <h2>Ya tiene la app instalada</h2>
+    <a class="btn prim" href="./">Abrir la calculadora</a>
+  </div>
+
+  <a id="b-web" class="btn sec" href="./">Usar sin instalar</a>
+</div>
+
+<footer>Uso interno del personal de Mundo de Fumigaciones S.A.S.<br>Datos según la Matriz de uso de plaguicidas GLO-PR1-Anexo1.</footer>
+
+<script>
+  // Registra el mismo service worker de la calculadora: así Chrome la reconoce como app instalable
+  // y la guarda para funcionar sin internet.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  const vistas = ["v-instalar", "v-lista", "v-ios", "v-manual", "v-yaapp"];
+  function ver(id) {
+    vistas.forEach(v => document.getElementById(v).classList.toggle("oculto", v !== id));
+    document.getElementById("b-web").classList.toggle("oculto", id === "v-lista" || id === "v-yaapp");
+  }
+
+  const esApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  let aviso = null;
+  if (esApp) {
+    ver("v-yaapp");
+  } else if (esIOS) {
+    ver("v-ios");
+  } else {
+    // Mientras Chrome ofrece la instalación, se muestran los pasos manuales.
+    ver("v-manual");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      aviso = e;
+      ver("v-instalar");
+    });
+  }
+
+  document.getElementById("b-instalar").addEventListener("click", async () => {
+    if (!aviso) { ver("v-manual"); return; }
+    aviso.prompt();
+    const r = await aviso.userChoice;
+    aviso = null;
+    ver(r.outcome === "accepted" ? "v-lista" : "v-manual");
+  });
+
+  window.addEventListener("appinstalled", () => ver("v-lista"));
+</script>
+</body>
+</html>
