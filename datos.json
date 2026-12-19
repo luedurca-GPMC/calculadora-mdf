@@ -1,8 +1,8 @@
 {
  "matriz": "GLO-PR1-Anexo1 Matriz de uso de plaguicidas",
  "version": "V2",
- "actualizada": "2026-12-12",
- "nota": "Este archivo se genera desde la matriz en Excel. No editar a mano: cambiar primero la matriz.",
+ "actualizada": "2026-12-18",
+ "nota": "Generado desde la matriz en Excel. No editar a mano: cambiar primero la matriz.",
  "cfg": {
   "q": 0.4,
   "franja": 1,
@@ -13,7 +13,8 @@
   "boquilla": "SF11001 abanico estándar 110° (naranja)",
   "equipo": "Royal Condor La Pila CO-053 (eléctrica, 18 L)",
   "boquillaCorta": "SF11001",
-  "caudalTxt": "400 ml/min"
+  "caudalTxt": "400 ml/min",
+  "marcha": 2
  },
  "rows": [
   {
@@ -248,14 +249,14 @@
    ],
    "u": "ml",
    "d": [
-    1050,
-    1050,
-    1050
+    1000.0,
+    1000.0,
+    1000.0
    ],
    "cov": 40,
    "cu": "m²",
    "dil": "Producto puro (sin dilución)",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "1 L de producto puro cubre 40 m². Para rastreros, aplicar focalizado con atomizador de chorro fino en escondrijos, grietas y hendiduras.",
    "ia": "Piretrinas naturales 0,3 % + PBO 3 % (listo para uso)",
    "rei": "Hasta 2 h"
@@ -402,14 +403,14 @@
    ],
    "u": "ml",
    "d": [
-    4.2,
-    5.25,
-    6.3
+    4.0,
+    5.0,
+    6.0
    ],
    "cov": 22.5,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Dosis de ataque 6 ml/L; mantenimiento 4 ml/L. Aspersión en gota gruesa sobre las superficies donde viven o se desplazan los insectos. La ficha dice que puede usarse en equipos de ultra bajo volumen, pero no da dosis ni cobertura. La ficha no trae fecha.",
    "ia": "Alfacipermetrina 10 % (SC)",
    "rei": "No indica"
@@ -461,7 +462,7 @@
    "cu": "m²",
    "dil": "Agua",
    "ajuste": 1,
-   "obs": "Dosis alta (0,13 % de i.a.): altas infestaciones, plagas difíciles y residualidad de más de 4 meses. Dosis baja (0,065 %): infestaciones bajas y mantenimiento. Cobertura de 25 m²/L. MDF aplica con boquilla SF11001 a 400 ml/min, con la presión que da ese caudal en la validación mensual del equipo, franja de 1,0 m y marcha de 6 s por metro. Hormiga de fuego: 5 ml en 8 L de agua por montículo. Madera y avispas: usar dosis alta; madera: 50 ml de mezcla por perforación.",
+   "obs": "Dosis alta (0,13 % de i.a.): altas infestaciones, plagas difíciles y residualidad de más de 4 meses. Dosis baja (0,065 %): infestaciones bajas y mantenimiento. Cobertura de 25 m²/L. Hormiga de fuego: 5 ml en 8 L de agua por montículo. Madera y avispas: usar dosis alta; madera: 50 ml de mezcla por perforación.",
    "ia": "Lambda-cihalotrina 3,5 % + Tiametoxam 11,6 % (ZC)",
    "rei": "Mínimo 30 minutos"
   },
@@ -478,15 +479,15 @@
    ],
    "u": "ml",
    "d": [
-    4.4625,
-    6.69375,
-    8.925
+    4.25,
+    6.375,
+    8.5
    ],
    "cov": 25,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
-   "obs": "Dosis alta (0,13 % de i.a.): altas infestaciones, plagas difíciles y residualidad de más de 4 meses. Dosis baja (0,065 %): infestaciones bajas y mantenimiento. Cobertura de 25 m²/L. MDF aplica con boquilla SF11001 a 400 ml/min, con la presión que da ese caudal en la validación mensual del equipo, franja de 1,0 m y marcha de 6 s por metro. Hormiga de fuego: 5 ml en 8 L de agua por montículo. Madera y avispas: usar dosis alta; madera: 50 ml de mezcla por perforación.",
+   "ajuste": 1,
+   "obs": "Dosis alta (0,13 % de i.a.): altas infestaciones, plagas difíciles y residualidad de más de 4 meses. Dosis baja (0,065 %): infestaciones bajas y mantenimiento. Cobertura de 25 m²/L. Hormiga de fuego: 5 ml en 8 L de agua por montículo. Madera y avispas: usar dosis alta; madera: 50 ml de mezcla por perforación.",
    "ia": "Lambda-cihalotrina 3,5 % + Tiametoxam 11,6 % (ZC)",
    "rei": "Mínimo 30 minutos"
   },
@@ -795,14 +796,14 @@
    ],
    "u": "ml",
    "d": [
-    63,
-    63,
-    63
+    60.0,
+    60.0,
+    60.0
    ],
    "cov": 20,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Baja = tratamiento no residual (100 ml). Alta = tratamiento de residualidad corta, de 1 a 2 semanas (500 ml). No son niveles de infestación.",
    "ia": "Piretrinas naturales 3 % + PBO 15 % (EW)",
    "rei": "No indica"
@@ -945,14 +946,14 @@
    ],
    "u": "ml",
    "d": [
-    6.3,
-    7.35,
-    8.4
+    6.0,
+    7.0,
+    8.0
    ],
    "cov": 20,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Aplicar 50 ml de solución por m² (cobertura calculada: 1.000 ml ÷ 50 ml/m² = 20 m²/L). Presión de 50 psi y boquilla de abanico. ",
    "ia": "Ciflutrina 5 % (EC)",
    "rei": "Hasta 2 h"
@@ -993,14 +994,14 @@
    ],
    "u": "ml",
    "d": [
-    8.4,
-    8.4,
-    8.4
+    8.0,
+    8.0,
+    8.0
    ],
    "cov": 20,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Aplicar 50 ml de solución por m² (cobertura calculada: 1.000 ml ÷ 50 ml/m² = 20 m²/L). Presión de 50 psi y boquilla de abanico. Aplicar focalizado en escondrijos y de forma homogénea en el resto de la superficie.",
    "ia": "Ciflutrina 5 % (EC)",
    "rei": "Hasta 2 h"
@@ -1187,14 +1188,14 @@
    ],
    "u": "ml",
    "d": [
-    8.4,
-    8.4,
-    8.4
+    8.0,
+    8.0,
+    8.0
    ],
    "cov": 4000,
    "cu": "m²",
    "dil": "Agua, kerosene o diésel",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Se dosifica por área (m²), no por volumen. La ficha da 20 ml en 2,5 L de solución por cada 10.000 m². Dosis única. La ficha agrupa nebulización y termonebulización. ",
    "ia": "Cipermetrina 25 % (EC)",
    "rei": "2 h"
@@ -1237,14 +1238,14 @@
    ],
    "u": "ml",
    "d": [
-    8.4,
-    8.4,
-    8.4
+    8.0,
+    8.0,
+    8.0
    ],
    "cov": 4000,
    "cu": "m²",
    "dil": "Agua, kerosene o diésel",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Se dosifica por área (m²), no por volumen. La ficha da 20 ml en 2,5 L de solución por cada 10.000 m². Dosis única. La ficha agrupa nebulización y termonebulización. ",
    "ia": "Cipermetrina 25 % (EC)",
    "rei": "2 h"
@@ -1287,14 +1288,14 @@
    ],
    "u": "ml",
    "d": [
-    5.25,
-    6.825,
-    8.4
+    5.0,
+    6.5,
+    8.0
    ],
    "cov": 20,
    "cu": "m²",
    "dil": "Agua",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "Equivale a 50 ml de solución por m². Aspersor con boquilla de abanico y presión de 50 psi.",
    "ia": "Deltametrina 2,5 % (EC)",
    "rei": "Hasta 2 h"
@@ -1337,14 +1338,14 @@
    ],
    "u": "ml",
    "d": [
-    21,
-    23.625,
-    26.25
+    20.0,
+    22.5,
+    25.0
    ],
    "cov": 1000,
    "cu": "m³",
    "dil": "Agua, ACPM o kerosene",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "El solvente se escoge según el equipo (motomochila con adaptador ULV, nebulizador o termonebulizador). Se aplica dentro de las viviendas y en el peridomicilio. ",
    "ia": "Deltametrina 2,5 % (EC)",
    "rei": "Hasta 2 h"
@@ -1387,14 +1388,14 @@
    ],
    "u": "ml",
    "d": [
-    21,
-    23.625,
-    26.25
+    20.0,
+    22.5,
+    25.0
    ],
    "cov": 1000,
    "cu": "m³",
    "dil": "Agua, ACPM o kerosene",
-   "ajuste": 1.05,
+   "ajuste": 1,
    "obs": "El solvente se escoge según el equipo (motomochila con adaptador ULV, nebulizador o termonebulizador). Se aplica dentro de las viviendas y en el peridomicilio. ",
    "ia": "Deltametrina 2,5 % (EC)",
    "rei": "Hasta 2 h"

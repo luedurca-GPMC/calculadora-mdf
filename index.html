@@ -152,7 +152,6 @@ footer p{margin:0}
 </footer>
 <script>
 let DATA = null, C = null;   // los datos se cargan desde datos.json
-
 const METODOS = ["Aspersión","Nebulización","Termonebulización"];
 const LUGARES = ["Interior","Exterior"];
 const TIPOS = ["Rastreros","Voladores","Ambos"];
@@ -233,6 +232,10 @@ function pintar(){
     st.nivel = 1;
     chips($("nivel"), [{v:1, t:"Dosis única"}], 1, [1], () => {});
     $("nivelAyuda").textContent = "La ficha da una sola dosis para este uso.";
+  } else if (st.lugar === "Exterior") {
+    st.nivel = 2;
+    chips($("nivel"), [{v:2, t:"Alta"}], 2, [2], () => {});
+    $("nivelAyuda").textContent = "En exterior MDF aplica siempre la dosis alta.";
   } else {
     chips($("nivel"), NIVELES.map((n, i) => ({v:i, t:n})), st.nivel, [0,1,2], v => { st.nivel = v; });
     $("nivelAyuda").textContent = "Baja para mantenimiento o poca plaga, alta para infestación fuerte. Revisa la nota del producto en el resultado.";
@@ -297,7 +300,7 @@ function pintar(){
 // Geometría de la aplicación MDF (vista de perfil). Boquilla calculada para que el abanico de 110° moje
 // exactamente la franja de piso y pared; lanza de 0,5 m en línea con el chorro.
 const GEO = {bx:0.44, by:0.41, ang:56, apunta:0.17, lanza:0.5, pies:0.9};
-function diagramaAsp(s){
+function diagramaAsp(){
   const K = 260, ox = 64, oy = 292;                    // 260 px por metro; esquina piso-pared en (ox, oy)
   const X = x => ox + K * x, Y = y => oy - K * y;
   const a = GEO.ang * Math.PI / 180;
@@ -375,7 +378,7 @@ function diagramaAsp(s){
     ${cota(ox - 34, oy, ox - 34, Y(C.pared))}
     ${t(ox - 39, (oy + Y(C.pared)) / 2, nf(C.pared,1) + " m pared", "middle", 'class="et-v" transform="rotate(-90 ' + (ox - 39) + ' ' + ((oy + Y(C.pared)) / 2) + ')"')}
   </svg>
-  <figcaption>Apunta la boquilla al piso, a unos ${nf(GEO.apunta * 100,0)} cm de la pared, con la lanza inclinada ${GEO.ang}° hacia abajo. Párate a unos ${nf(GEO.pies,1)} m de la pared, usa la presión con la que tu equipo dio ${C.caudalTxt} en la validación y camina paralelo a la pared a ${nf(s,1)} s por metro.</figcaption>
+  <figcaption>Apunta la boquilla al piso, a unos ${nf(GEO.apunta * 100,0)} cm de la pared, con la lanza inclinada ${GEO.ang}° hacia abajo. Párate a unos ${nf(GEO.pies,1)} m de la pared, usa la presión con la que tu equipo dio ${C.caudalTxt} en la validación y camina paralelo a la pared a ${nf(C.marcha,0)} s por metro. Aplica toda la mezcla preparada sobre el área medida.</figcaption>
 </figure>`;
 }
 
@@ -425,7 +428,8 @@ function calcular(r){
   const nivelTxt = r.d[0] === r.d[2] ? "Dosis única" : NIVELES[st.nivel];
   const uMed = {ml:"m lineales", m2:"m²", m3:"m³"}[um];
 
-  let html = `<p class="resumen">${r.p} · ${r.m} · ${st.lugar} · ${st.tipo === "Ambos" ? "Rastreros y voladores" : st.tipo} · ${nivelTxt}</p>
+  let html = `${r.m !== "Aspersión" ? `<div class="aviso">Dosis en revisión. Las dosis de nebulización y termonebulización se están verificando contra las fichas técnicas. Confirma con la ficha y con el responsable técnico antes de aplicar.</div>` : ""}
+  <p class="resumen">${r.p} · ${r.m} · ${st.lugar} · ${st.tipo === "Ambos" ? "Rastreros y voladores" : st.tipo} · ${nivelTxt}</p>
   <div class="grandes">
     <div class="grande prod"><span class="et">Producto</span><span class="v">${fmtCant(prod)}</span><span class="u">${r.u}${r.u === "ml" && prod >= 1000 ? " (" + nf(prod/1000,2) + " L)" : ""}</span></div>
     <div class="grande"><span class="et">${dil}</span><span class="v">${puro ? "0" : fmtL(agua)}</span><span class="u">L</span></div>
@@ -433,10 +437,9 @@ function calcular(r){
   </div>`;
 
   if (r.m === "Aspersión" && !puro) {
-    const v = C.q * r.cov / C.franja, s = Math.round(60 / v * 2) / 2, min = medida * s / 60;
-    html += `<div class="marcha"><div class="s">${nf(s,1)}<span style="font-size:16px"> s</span></div>
-      <p><b>Segundos por metro.</b> Un solo recorrido, caminando paralelo a la pared. Tiempo estimado: ${nf(Math.ceil(min),0)} min.</p></div>`;
-    html += diagramaAsp(s);
+    html += `<div class="marcha"><div class="s">${nf(C.marcha,0)}<span style="font-size:16px"> s</span></div>
+      <p><b>Segundos por metro</b> (marcha estándar MDF), caminando paralelo a la pared. <b>Aplica toda la mezcla preparada sobre el área medida:</b> así cada m² recibe la dosis de la ficha.</p></div>`;
+    html += diagramaAsp();
   }
 
   const filasInfo = [[um === "ml" ? "Recorrido" : "Medida usada", `${fmtL(medida)} ${uMed}${detalle ? " · " + detalle : ""}`]];
@@ -455,7 +458,6 @@ function calcular(r){
   html += `<div class="filas">${filasInfo.map(([a,b]) => `<div class="fila"><span>${a}</span><b>${b}</b></div>`).join("")}</div>`;
 
   const notas = [];
-  if (r.ajuste > 1) notas.push(`<p><span class="t">Exterior +${Math.round((r.ajuste-1)*100)} %.</span> La ficha no distingue el lugar; MDF aumenta la dosis en exterior.</p>`);
   if (puro && r.m === "Aspersión") notas.push(`<p><span class="t">Producto puro.</span> Se aplica focalizado, con chorro fino en grietas y escondrijos. No aplica la marcha.</p>`);
   if (r.m === "Aspersión" && !puro) notas.push(`<p><span class="t">Tamaño de gota.</span> Busca gota fina a mediana (100 a 250 µm). No subas la presión para que rinda más: a más presión la gota sale más fina, se queda en el aire y la respiran el técnico y los ocupantes.</p>`);
   if (r.obs) notas.push(`<p><span class="t">Nota de la ficha.</span> ${r.obs}</p>`);
@@ -493,16 +495,12 @@ fetch("datos.json", {cache: "no-cache"})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     DATA = d; C = d.cfg;
-    $("pie").textContent = `Parámetros de aspersión MDF: ${C.equipo}, boquilla ${C.boquilla} con caudal de ${C.caudalTxt} (la presión sale de la validación del equipo), franja de ${nf(C.franja,1)} m (${nf(C.piso,1)} m piso + ${nf(C.pared,1)} m pared).`;
-    const f = d.actualizada.split("-").reverse().join("/");
-    $("version").textContent = `Datos: ${d.matriz} ${d.version} · actualizada el ${f}`;
+    $("pie").textContent = `Parámetros de aspersión MDF: ${C.equipo}, boquilla ${C.boquilla} con caudal de ${C.caudalTxt} (la presión sale de la validación del equipo), franja de ${nf(C.franja,1)} m (${nf(C.piso,1)} m piso + ${nf(C.pared,1)} m pared) y marcha de ${nf(C.marcha,0)} s por metro.`;
+    $("version").textContent = `Datos: ${d.matriz} ${d.version} · actualizada el ${d.actualizada.split("-").reverse().join("/")}`;
     pintar();
   })
-  .catch(() => {
-    $("version").textContent = "No se pudieron cargar los datos de la matriz. Abre la app una vez con internet y vuelve a intentarlo.";
-  });
+  .catch(() => { $("version").textContent = "No se pudieron cargar los datos de la matriz. Abre la app una vez con internet."; });
 
-// Instala la app en el celular para que funcione sin internet (solo cuando se abre desde la página publicada).
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
